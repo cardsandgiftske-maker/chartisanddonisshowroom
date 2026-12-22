@@ -60,12 +60,171 @@
       .floating-wa{right:12px;bottom:12px;padding:12px 15px}
     }
 
+
+
+    .footer{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(115deg,#171316 0%,#211a1d 58%,#191417 100%);
+      color:#c8bdbb;
+      padding:58px 0 22px;
+      border-top:1px solid rgba(226,198,158,.22)
+    }
+    .footer:before{
+      content:"";
+      position:absolute;
+      width:360px;height:360px;
+      right:-190px;top:-235px;
+      border:1px solid rgba(226,198,158,.12);
+      border-radius:50%;
+      pointer-events:none
+    }
+    .footer-inner{
+      display:grid;
+      grid-template-columns:1.15fr .75fr 1fr;
+      align-items:start;
+      gap:clamp(28px,5vw,70px);
+      padding-bottom:42px;
+      position:relative
+    }
+    .footer-brand{min-width:0}
+    .footer-logo{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:184px;
+      height:136px;
+      padding:13px 17px;
+      overflow:hidden;
+      background:linear-gradient(145deg,#fffdf8,#f3ece2);
+      border:1px solid rgba(220,190,151,.8);
+      border-radius:5px;
+      box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 0 0 4px rgba(255,255,255,.55);
+      transition:transform .25s ease,box-shadow .25s ease
+    }
+    .footer-logo:hover{
+      transform:translateY(-3px);
+      box-shadow:0 16px 34px rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,255,255,.55)
+    }
+    .footer-logo img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      object-position:center
+    }
+    .footer-tagline{
+      margin:14px 0 0;
+      color:#b9adae;
+      font-size:11px;
+      letter-spacing:.025em;
+      line-height:1.7;
+      max-width:220px
+    }
+    .footer-nav{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:13px;
+      padding:4px 0 0 30px;
+      border-left:1px solid rgba(226,198,158,.2);
+      min-height:136px
+    }
+    .footer-label{
+      display:block;
+      color:#d9b989;
+      font-size:9px;
+      letter-spacing:.19em;
+      text-transform:uppercase;
+      font-weight:700;
+      margin-bottom:3px
+    }
+    .footer-nav a{
+      color:#e5dcda;
+      font-size:12px;
+      transition:color .2s,transform .2s
+    }
+    .footer-nav a:hover,.footer-bottom a:hover{
+      color:#e2c69e;
+      transform:translateX(2px)
+    }
+    .footer-contact{padding-top:4px}
+    .footer-contact p{
+      margin:10px 0 18px;
+      color:#c8bdbb;
+      font-size:12px;
+      line-height:1.8;
+      max-width:270px
+    }
+    .footer-contact-link{
+      display:inline-flex;
+      align-items:center;
+      gap:18px;
+      padding:12px 16px;
+      border:1px solid rgba(226,198,158,.58);
+      color:#f4dfc0!important;
+      font-size:10px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      transition:background .2s,color .2s,border-color .2s
+    }
+    .footer-contact-link:hover{
+      background:#e2c69e;
+      border-color:#e2c69e;
+      color:#171316!important
+    }
+    .footer-bottom{
+      border-top:1px solid rgba(226,198,158,.16);
+      padding-top:18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      color:#9d9293;
+      font-size:10px;
+      position:relative
+    }
+    .footer-bottom a{color:#d9b989;white-space:nowrap}
+    @media(max-width:760px){
+      .footer{padding:42px 0 18px}
+      .footer-inner{
+        grid-template-columns:1fr 1fr;
+        gap:28px 20px;
+        padding-bottom:28px
+      }
+      .footer-brand{grid-column:1/-1}
+      .footer-logo{width:164px;height:120px}
+      .footer-tagline{margin-top:11px}
+      .footer-nav{
+        border-left:0;
+        border-top:1px solid rgba(226,198,158,.2);
+        padding:20px 0 0;
+        min-height:0;
+        display:grid;
+        grid-template-columns:1fr;
+        gap:12px
+      }
+      .footer-nav .footer-label{grid-column:1/-1}
+      .footer-contact{
+        border-top:1px solid rgba(226,198,158,.2);
+        padding-top:20px
+      }
+      .footer-contact p{font-size:11px}
+      .footer-contact-link{padding:11px 12px;font-size:9px;gap:10px}
+      .footer-bottom{align-items:flex-start;line-height:1.7}
+    }
+    @media(max-width:420px){
+      .footer-inner{grid-template-columns:1fr;gap:24px}
+      .footer-brand{grid-column:auto}
+      .footer-nav,.footer-contact{padding-top:18px}
+      .footer-bottom{flex-direction:column}
+    }
   </style>
 </head>
 <body>
   <div class="topbar">Digital wedding experiences · Online orders open throughout the holidays</div>
   <header class="wrap nav">
-    <a class="brand brand-logo" href="#top" aria-label="Chartis and Donis home"><img src="chartis-and-donis-official-logo.jpg" alt="Chartis and Donis official logo" /></a>
+    <a class="brand brand-logo" href="#top" aria-label="Chartis and Donis home"><img src="chartis-logo-footer-cropped.png" alt="Chartis and Donis official logo" /></a>
     <nav class="navlinks"><a href="#showcase">Our work</a><a href="#experience">The experience</a><a href="#order">How to order</a></nav>
     <a class="navcta" href="#order">Enquire now ↗</a>
   </header>
@@ -285,7 +444,31 @@
     </section>
   </main>
   <a class="floating-wa" href="https://wa.me/254742894912?text=Hello%20Chartis%20and%20Donis%2C%20I%27d%20like%20to%20enquire%20about%20a%20wedding%20minisite." target="_blank" rel="noopener noreferrer" aria-label="Chat with Chartis and Donis on WhatsApp"><span class="wa-icon">◉</span><span>Chat on WhatsApp</span></a>
-  <footer class="footer"><div class="wrap footer-inner"><div><div class="footer-logo"><img src="chartis-and-donis-official-logo.jpg" alt="Chartis and Donis official logo" /></div><div style="margin-top:7px">Thoughtfully made wedding experiences.</div></div><div>© <span id="year"></span> Chartis and Donis · <a href="#showcase">Explore our work</a></div></div></footer>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#top" aria-label="Chartis and Donis — back to top">
+          <img src="chartis-logo-footer-cropped.png" alt="Chartis and Donis official logo" />
+        </a>
+        <p class="footer-tagline">Thoughtfully made wedding experiences.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <span class="footer-label">Explore</span>
+        <a href="#showcase">Our work</a>
+        <a href="#experience">The experience</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <div class="footer-contact">
+        <span class="footer-label">Planning your big day?</span>
+        <p>Let’s create something beautiful for your celebration.</p>
+        <a class="footer-contact-link" href="https://wa.me/254742894912?text=Hello%20Chartis%20and%20Donis%2C%20I%27d%20like%20to%20enquire%20about%20a%20wedding%20minisite." target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="year"></span> Chartis and Donis. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
   <div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-label="Live wedding minisite demo"><div class="modal-box"><div class="modal-head"><strong id="modalTitle">Live website preview</strong><div class="modal-actions"><a id="modalExternal" href="#" target="_blank" rel="noopener">Open full website ↗</a><button id="closeModal" aria-label="Close preview">×</button></div></div><iframe id="demoFrame" title="Wedding minisite demonstration" loading="lazy"></iframe></div></div>
   <div class="toast" id="toast" role="status"></div>
